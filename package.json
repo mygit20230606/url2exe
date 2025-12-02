@@ -1,37 +1,36 @@
 {
-  "name": "gpt",
-  "version": "2.0.0",
-  "description": "",
+  "name": "myai",
+  "version": "1.0.0",
+  "author": "L",
   "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
   "build": {
-    "appId": "com.example.my-electron-app",
-    "productName": "太阳以西",
+    "appId": "com.li.myai",
+    "productName": "myai",
     "directories": {
       "output": "build"
     },
-    "mac": {
-      "icon": "/icon.png"
-    },
     "win": {
-      "icon": "/icon.png"
-    },
-    "linux": {
-      "icon": "/icon.png"
+      "target": "nsis",
+      "icon": "icon.png",
+      "requestedExecutionLevel": "asInvoker"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
-    }
+    },
+    "extraFiles": [
+      {
+        "from": "config.json",
+        "to": "."
+      }
+    ]
   },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "electron-builder"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
-    "electron-builder": "^24.4.0",
-    "electron": "^25.2.0"
+    "electron": "^25.0.0",
+    "electron-builder": "^24.4.0"
   }
 }
